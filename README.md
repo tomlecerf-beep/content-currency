@@ -1,10 +1,12 @@
 # Content Currency
 
+[![Verify](https://github.com/tomlecerf-beep/content-currency/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/tomlecerf-beep/content-currency/actions/workflows/verify.yml)
+
 **Find the pages and tools to review when an external source changes.**
 
 Content Currency is a self-hosted source monitor for website publishers and documentation maintainers. Register a source once and link it to the guides, calculators or datasets that depend on it. When the selected content changes, a private report shows the affected assets so an editor can check whether they need updating.
 
-**v0.1.0 technical preview.** The offline demo runs without a Cloudflare account. Scheduled collection is disabled by default. See the [verification record](VERIFICATION.md) for hosted checks and open items.
+**[v0.1.0 technical preview](https://github.com/tomlecerf-beep/content-currency/releases/tag/v0.1.0).** The offline demo runs without a Cloudflare account. Scheduled collection is disabled by default. See the [verification record](VERIFICATION.md) for hosted checks and open items.
 
 ## Run the offline demo
 
@@ -14,9 +16,28 @@ Open a checkout in a terminal with Node.js 22.13 or newer and run:
 npm run demo
 ```
 
-The demo starts with a guide quoting $100 per day and a calculator showing $700 for seven days. It simulates the source moving to $110 per day. The monitor reports `CONTENT_CHANGED` and identifies both assets. A simulated editorial update then changes the guide to $110 and the calculator to $770. The monitor leaves those edits to the publisher.
+```text
+Published website (synthetic): { guide: 'Daily fee: $100', calculator: 'Seven-day cost: $700' }
+Check 1: BASELINE_UNASSESSED
+Check 2: UNCHANGED
+Check 3: CONTENT_CHANGED
+One changed source; affected assets: [ 'guide:fees', 'tool:budget' ]
+```
+
+The guide and calculator stay on their published values until an editor verifies the new source and updates both outputs. The full demo shows that review step.
 
 The demo uses synthetic data and runs offline. Run `npm test` for the regression suite or `npm run check` for both.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A["External HTML, JSON or PDF"] --> B["Worker fingerprints selected evidence"]
+    B --> C["D1 stores check history"]
+    C --> R["Authenticated report"]
+    M["Source-to-asset mappings"] --> R
+    R --> E["Editorial review"]
+```
 
 ## Worked example: a new fee schedule at the same URL
 
