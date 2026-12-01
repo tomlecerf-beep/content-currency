@@ -18,6 +18,12 @@ The demo starts with a guide quoting $100 per day and a calculator showing $700 
 
 The demo uses synthetic data and runs offline. Run `npm test` for the regression suite or `npm run check` for both.
 
+## Worked example: a new fee schedule at the same URL
+
+A retirement-living operator replaces the fee schedule PDF at its usual address. The link still opens, but Content Currency compares the file hash with the last successful check. It flags the change and lists the profile, cost guide or calculator registered against that source.
+
+The editor checks the new schedule’s effective date, what the fee includes and which residents it applies to. They then decide which published figures need changing and keep the earlier schedule as dated evidence where relevant. [Beyond the Brochure’s evidence and corrections method](https://beyondthebrochure.com.au/method) explains how those source dates and corrections are recorded.
+
 ## What the monitor checks
 
 - HTTPS HTML pages by selected region and links, JSON endpoints by selected value, and PDFs by file hash.
