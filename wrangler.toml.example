@@ -1,0 +1,18 @@
+name = "content-currency"
+main = "src/worker.mjs"
+compatibility_date = "2026-11-13"
+workers_dev = true
+preview_urls = false
+
+[vars]
+COLLECTION_ENABLED = "false"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "content-currency"
+database_id = "REPLACE_WITH_YOUR_OWN_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Enable only after verifying the private endpoint and reviewing source policies.
+# [triggers]
+# crons = ["*/15 * * * *"]

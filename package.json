@@ -1,0 +1,10 @@
+{
+  "name": "content-currency",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-led source change monitoring for independent publishers",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "test": "node --test tests/*.test.mjs", "demo": "node tests/demo.mjs", "check": "npm test && npm run demo" },
+  "license": "MIT"
+}
