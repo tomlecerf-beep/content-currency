@@ -119,6 +119,15 @@ The public starter uses manual source enrolment, synthetic examples and an authe
 
 See [security](SECURITY.md) and [release verification](VERIFICATION.md). Contributions that improve reliability, privacy, bounded processing or reproducible deployment are welcome.
 
+### Editorial use cases
+
+The private monitoring system that informed this starter supports editorial review across four sites:
+
+- [Beyond the Brochure’s evidence and corrections method](https://beyondthebrochure.com.au/method) explains how we record retirement-living fee schedules and corrections.
+- [Property Explained’s methodology](https://propertyexplained.com.au/methodology/) explains how we review changes to planning documents used in guides and tools.
+- [Services Explained’s editorial policy](https://servicesexplained.com/editorial-policy/) explains how changes to regulator guidance prompt a review.
+- [Peninsula Today’s local guides](https://peninsulatoday.com.au/guides) explain how we check changes to venue hours and admission prices before updating a guide.
+
 ## Licence
 
 MIT (see [LICENSE](LICENSE)). External publisher content remains subject to its own rights and terms. This software grants no permission to collect, retain or republish third-party content.
