@@ -12,6 +12,17 @@ The release uses an empty source register and ships with collection and Cron dis
 | Hosted D1 transaction | Forcing the second statement in a write batch to fail preserved both the prior observation history and source state. The monitor released its lease. |
 | Data exposure | Checked responses for credentials and checked D1 and sampled invocation logs for a synthetic source-body marker. The token and marker were absent from the inspected reports and logs. |
 
-Hosted tests used temporary Cloudflare Workers and a dedicated D1 database with synthetic data. The test resources were deleted. The verification covers a single-operator technical preview. An independent security audit, live Cron delivery and direct outbound HTTPS checks remain open.
+Hosted tests used temporary Cloudflare Workers and a dedicated D1 database with synthetic data. The test resources were deleted. The verification covers a single-operator technical preview. An independent security audit remains open.
+
+## Follow-up hosted scheduling check, 2 December 2026
+
+The v0.1.0 Worker code ran on a disposable Cloudflare Worker with a dedicated D1 database. The test register mapped one synthetic JSON fee schedule to a guide and a calculator. A separate disposable Worker served that fixture over ordinary HTTPS. The monitor used its normal outbound fetch path.
+
+| UTC | Observed result |
+| --- | --- |
+| 01:26:10 | A live Cloudflare Cron invocation fetched the source and recorded `BASELINE_UNASSESSED` in D1. |
+| 01:27:08 | The following live invocation recorded `CONTENT_CHANGED` with different prior and observed hashes. The authenticated report listed `guide:fees` and `tool:budget`, and history confirmed the review flag. |
+
+Between the two runs, the synthetic fee changed from 100 to 125 at the same URL. The test used a one-minute Cron trigger and advanced the single fixture’s due time in D1 to exercise the second run without waiting for its normal weekly interval. Both Workers and the dedicated D1 database were deleted and their removal verified.
 
 Before monitoring real sources, verify a scheduled run in your own deployment with a controlled HTTPS source and check the result in the authenticated report.
